@@ -1,0 +1,1128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="Dayakar Gugulothu — Software Developer and Networking Enthusiast">
+<title>Dayakar Gugulothu | Developer Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#080d1b;
+ --panel:#10182b;
+ --panel2:#131f36;
+ --text:#f3f6ff;
+ --muted:#a2aec5;
+ --line:#26334d;
+ --blue:#55a7ff;
+ --cyan:#5ce1e6;
+ --green:#a5f3c2;
+ --shadow:0 25px 80px #0006;
+}
+
+[data-theme="light"] {
+ --bg:#f4f7fc;
+ --panel:#fff;
+ --panel2:#edf3fc;
+ --text:#000000;
+ --muted:#52627c;
+ --line:#d9e2f0;
+ --blue:#176bd1;
+ --cyan:#087f91;
+ --green:#087c54;
+ --shadow:0 20px 60px #23395b18;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Manrope,sans-serif;
+ line-height:1.65;
+ transition:.25s;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+.wrap {width:min(1160px,calc(100% - 42px));margin:auto}
+.mono {
+ font-family:"DM Mono",monospace;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+ font-size:.72rem;
+ color:var(--cyan);
+}
+
+/* NAVIGATION */
+.nav {
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:var(--bg);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(18px);
+}
+.navin {
+ height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.brand {
+ font-weight:800;
+ font-size:1.2rem;
+ letter-spacing:-.05em;
+}
+.brand b {color:var(--cyan)}
+.links {
+ display:flex;
+ gap:25px;
+ align-items:center;
+ color:var(--muted);
+ font-size:.86rem;
+}
+.links a:hover {color:var(--cyan)}
+.actions {display:flex;gap:10px}
+.iconbtn,.menu {
+ background:var(--panel);
+ border:1px solid var(--line);
+ color:var(--text);
+ width:42px;
+ height:42px;
+ border-radius:12px;
+}
+.menu {display:none}
+
+/* HERO */
+.hero {
+ position:relative;
+ overflow:hidden;
+ padding:92px 0 82px;
+}
+.hero:before {
+ content:"";
+ position:absolute;
+ width:620px;
+ height:620px;
+ border-radius:50%;
+ right:-160px;
+ top:-220px;
+ background:radial-gradient(circle,#1d75d533,transparent 68%);
+}
+.heroGrid {
+ display:grid;
+ grid-template-columns:1.3fr .7fr;
+ gap:55px;
+ align-items:center;
+ position:relative;
+}
+.eyebrow {
+ display:inline-flex;
+ gap:10px;
+ align-items:center;
+ border:1px solid var(--line);
+ border-radius:30px;
+ padding:8px 13px;
+ color:var(--muted);
+ font-size:.78rem;
+ background:var(--panel);
+}
+.dot {
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#54d99a;
+ box-shadow:0 0 14px #54d99a;
+}
+.hero h1 {
+ font-size:clamp(3.1rem,7vw,6.3rem);
+ line-height:.99;
+ letter-spacing:-.075em;
+ margin:27px 0 20px;
+}
+.hero h1 span {
+ display:block;
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ background-clip:text;
+ color:transparent;
+}
+.lead {
+ max-width:660px;
+ color:var(--muted);
+ font-size:1.08rem;
+}
+.heroBtns {
+ display:flex;
+ gap:13px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+.btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ padding:13px 19px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ font-weight:800;
+ font-size:.88rem;
+ transition:.2s;
+}
+.btn.primary {
+ background:linear-gradient(110deg,#287ee8,#18a7b8);
+ color:white;
+ border:0;
+ box-shadow:0 10px 30px #167fd444;
+}
+.btn:hover {transform:translateY(-3px)}
+.btn.ghost {background:var(--panel)}
+.socials {
+ display:flex;
+ gap:18px;
+ margin-top:25px;
+ color:var(--muted);
+ font-size:.84rem;
+}
+.socials a:hover {color:var(--cyan)}
+.portraitBox {
+ justify-self:end;
+ position:relative;
+ width:min(340px,100%);
+}
+.portrait {
+ width:100%;
+ aspect-ratio:4/5;
+ object-fit:cover;
+ border-radius:28px;
+ border:1px solid #06030325;
+ box-shadow:var(--shadow);
+}
+.portraitBox:before {
+ content:"";
+ position:absolute;
+ inset:-13px 18px 18px -13px;
+ border:1px solid var(--cyan);
+ border-radius:30px;
+ opacity:.45;
+}
+.floatTag {
+ position:absolute;
+ bottom:24px;
+ left:-38px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:12px 16px;
+ box-shadow:var(--shadow);
+ font-size:.8rem;
+}
+.floatTag strong {
+ display:block;
+ color:var(--green);
+ font-size:1rem;
+}
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
+ margin-top:65px;
+}
+.stat {
+ padding:19px 20px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+}
+.stat strong {
+ font-size:1.7rem;
+ display:block;
+}
+.stat span {
+ color:var(--muted);
+ font-size:.78rem;
+}
+
+/* COMMON SECTIONS */
+.section {padding:82px 0}
+.sectionHead {
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:20px;
+ margin-bottom:30px;
+}
+.sectionHead h2 {
+ font-size:clamp(2rem,4vw,3rem);
+ letter-spacing:-.06em;
+ line-height:1.1;
+ margin:9px 0 0;
+}
+.sectionHead p {
+ max-width:440px;
+ color:var(--muted);
+ margin:0;
+ font-size:.9rem;
+}
+.card {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:26px;
+}
+.card p {color:var(--muted);margin:0}
+.chips {
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+.chip {
+ padding:7px 11px;
+ border:1px solid var(--line);
+ background:var(--panel2);
+ border-radius:9px;
+ font-size:.77rem;
+ color:var(--muted);
+}
+
+/* ABOUT */
+.aboutGrid {
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:20px;
+}
+.focus {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.focusItem {
+ background:var(--panel2);
+ border-radius:14px;
+ padding:17px;
+}
+.focusItem b {display:block;margin-bottom:4px}
+.focusItem span {color:var(--muted);font-size:.8rem}
+
+/* EDUCATION */
+.timeline {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.edu .year {
+ color:var(--cyan);
+ font:.75rem "DM Mono",monospace;
+}
+.edu h3 {font-size:1.03rem;margin:10px 0 4px}
+.edu p {font-size:.85rem;color:var(--muted)}
+
+/* SKILLS */
+.skillsGrid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.skillCard h3 {margin:0 0 13px;font-size:1rem}
+.skillCard .chips {margin:0}
+
+/* PROJECTS */
+.projectTools {
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-bottom:18px;
+}
+.filter {
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:var(--muted);
+ border-radius:10px;
+ padding:9px 13px;
+ font-size:.8rem;
+}
+.filter.active,.filter:hover {
+ background:var(--panel2);
+ color:var(--cyan);
+ border-color:var(--cyan);
+}
+.projects {
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:17px;
+}
+.project {
+ display:flex;
+ flex-direction:column;
+ min-height:290px;
+ transition:.2s;
+}
+.project:hover {
+ transform:translateY(-5px);
+ border-color:#0c7aef88;
+}
+.projectTop {
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:18px;
+}
+.projectNo {
+ font:.75rem "DM Mono",monospace;
+ color:var(--cyan);
+}
+.project h3 {
+ font-size:1.28rem;
+ margin:0 0 9px;
+}
+.project p {
+ font-size:.88rem;
+ color:var(--muted);
+}
+.project .chips {margin-top:18px}
+.projectFoot {
+ margin-top:auto;
+ padding-top:23px;
+ display:flex;
+ justify-content:space-between;
+ color:var(--cyan);
+ font-size:.8rem;
+}
+.projectFoot span {color:var(--muted)}
+.project.hidden {display:none}
+
+/* ACHIEVEMENTS */
+.achieveGrid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.achievement strong {
+ font-size:2rem;
+ display:block;
+ color:var(--cyan);
+}
+.achievement p {
+ font-size:.84rem;
+ color:var(--muted);
+ margin:4px 0 0;
+}
+
+/* CERTIFICATIONS */
+.certList {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.cert {
+ display:flex;
+ gap:12px;
+ align-items:flex-start;
+}
+.certIcon {
+ width:38px;
+ height:38px;
+ border-radius:11px;
+ background:var(--panel2);
+ display:grid;
+ place-items:center;
+ color:var(--cyan);
+ flex-shrink:0;
+}
+.cert b {display:block;font-size:.9rem}
+.cert span {font-size:.78rem;color:var(--muted)}
+
+/* CONTACT */
+.contact {
+ background:linear-gradient(120deg,#102441,#0d2630);
+ border:1px solid #2b5a70;
+ border-radius:24px;
+ padding:38px;
+ display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:25px;
+}
+.contact h2 {
+ font-size:clamp(2rem,4vw,3rem);
+ line-height:1.08;
+ margin:12px 0;
+}
+.contact p {color:#b8c8dc}
+.contactLinks {display:grid;gap:10px}
+.contactLink {
+ padding:13px 15px;
+ border:1px solid #05040422;
+ border-radius:12px;
+ color:#e7f4ff;
+ display:flex;
+ justify-content:space-between;
+ font-size:.86rem;
+}
+.contactLink:hover {background:#ffffff10}
+
+/* FOOTER AND ANIMATION */
+.footer {
+ padding:30px 0;
+ color:var(--muted);
+ font-size:.78rem;
+}
+.footerin {
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.reveal {
+ opacity:0;
+ transform:translateY(18px);
+ transition:opacity .65s,transform .65s;
+}
+.reveal.visible {
+ opacity:1;
+ transform:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px) {
+ .heroGrid {grid-template-columns:1fr .65fr;gap:25px}
+ .links {gap:13px}
+ .aboutGrid {grid-template-columns:1fr}
+ .skillsGrid {grid-template-columns:repeat(2,1fr)}
+ .contact {grid-template-columns:1fr}
+ .floatTag {left:-12px}
+}
+@media(max-width:650px) {
+ .wrap {width:min(100% - 30px,1160px)}
+ .navin {height:66px}
+ .menu {display:block}
+ .links {
+  display:none;
+  position:absolute;
+  top:66px;
+  left:0;
+  right:0;
+  background:var(--panel);
+  padding:18px 22px;
+  border-bottom:1px solid var(--line);
+  flex-direction:column;
+  align-items:flex-start;
+ }
+ .links.open {display:flex}
+ .hero {padding:58px 0 55px}
+ .heroGrid {grid-template-columns:1fr}
+ .portraitBox {
+  width:210px;
+  justify-self:start;
+  margin:18px 0 0 15px;
+ }
+ .hero h1 {font-size:clamp(3rem,15vw,4.5rem)}
+ .stats {margin-top:35px;gap:8px}
+ .stat {padding:13px}
+ .stat strong {font-size:1.35rem}
+ .stat span {font-size:.68rem}
+ .section {padding:60px 0}
+ .sectionHead {display:block}
+ .sectionHead p {margin-top:12px}
+ .timeline,.skillsGrid,.projects,.achieveGrid,.certList {
+  grid-template-columns:1fr;
+ }
+ .focus {grid-template-columns:1fr 1fr}
+ .contact {padding:25px}
+ .floatTag {bottom:10px}
+ .socials {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce) {
+ html {scroll-behavior:auto}
+ *,*:before,*:after {
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header class="nav">
+ <div class="wrap navin">
+  <a class="brand" href="#home">DAYAKAR<b>.</b></a>
+
+  <nav class="links" id="navLinks">
+   <a href="#about">About</a>
+   <a href="#education">Education</a>
+   <a href="#skills">Skills</a>
+   <a href="#projects">Projects</a>
+   <a href="#achievements">Achievements</a>
+   <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="actions">
+   <button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☼</button>
+   <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="home">
+
+<!-- HERO -->
+<section class="hero">
+ <div class="wrap">
+
+  <div class="heroGrid">
+   <div>
+    <div class="eyebrow">
+     <i class="dot"></i>
+     B.Tech CSN Student · Open to opportunities
+    </div>
+
+    <h1>
+     DAYAKAR
+     <span>GUGULOTHU.</span>
+    </h1>
+
+    <div class="mono">
+     Software Developer / Networking Enthusiast
+    </div>
+
+    <p class="lead">
+     I build practical software experiences and explore the
+     systems that connect them. Focused on programming,
+     full-stack development, computer networks and turning
+     ideas into useful projects.
+    </p>
+
+    <div class="heroBtns">
+     <a class="btn primary" href="#projects">Explore my work ↗</a>
+     <a class="btn ghost" href="resume.pdf" download>Download resume ↓</a>
+    </div>
+
+    <div class="socials">
+     <a href="mailto:gugudayakar@gmail.com">Email ↗</a>
+     <a href="https://github.com/dayakar-7569" target="_blank">GitHub ↗</a>
+     <a href="https://www.linkedin.com/in/dayakar-gugulothu-b71310326" target="_blank">LinkedIn ↗</a>
+    </div>
+   </div>
+
+   <div class="portraitBox">
+    <img class="portrait" src="c:\Users\gugul\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\E0D93A096D95D263DEDE262AB91BA3B85B72966E\transfers\2026-52\WhatsApp Image 2026-12-26 at 5.12.42 PM.jpeg" alt="Dayakar Gugulothu">
+    <div class="floatTag">
+     <strong>8.45 CGPA</strong>
+     Academic performance
+    </div>
+   </div>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <strong>100+</strong>
+    <span>LeetCode problems solved</span>
+   </div>
+   <div class="stat">
+    <strong>8.45</strong>
+    <span>B.Tech CGPA · up to 4th semester</span>
+   </div>
+   <div class="stat">
+    <strong>2028</strong>
+    <span>Expected graduation</span>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+ <div class="wrap">
+
+  <div class="sectionHead">
+   <div>
+    <div class="mono">01 / Who I am</div>
+    <h2>Curious mind.<br>Builder mindset.</h2>
+   </div>
+   <p>
+    Grounded in computer science and networking,
+    motivated by solving real problems through technology.
+   </p>
+  </div>
+
+  <div class="aboutGrid">
+   <article class="card">
+    <p>
+     I'm a Computer Science and Networking undergraduate at
+     Kakatiya Institute of Technology and Science, Warangal.
+     I enjoy strengthening my foundations in programming,
+     data structures, databases, operating systems and
+     networking while building projects that put those
+     concepts into practice. I value consistency, learning
+     by doing and improving through feedback.
+    </p>
+
+    <div class="chips">
+     <span class="chip">Problem solving</span>
+     <span class="chip">Continuous learning</span>
+     <span class="chip">Teamwork</span>
+     <span class="chip">Analytical thinking</span>
+    </div>
+   </article>
+
+   <div class="focus">
+    <div class="focusItem">
+     <b>Software</b>
+     <span>Programming & full-stack development</span>
+    </div>
+    <div class="focusItem">
+     <b>Networking</b>
+     <span>Computer networks & security concepts</span>
+    </div>
+    <div class="focusItem">
+     <b>Engineering</b>
+     <span>DSA, OOP, DBMS & operating systems</span>
+    </div>
+    <div class="focusItem">
+     <b>Mindset</b>
+     <span>Build, test, learn and iterate</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education">
+ <div class="wrap">
+  <div class="sectionHead">
+   <div>
+    <div class="mono">02 / Academic journey</div>
+    <h2>Education.</h2>
+   </div>
+   <p>A strong academic foundation and a continued focus on technical growth.</p>
+  </div>
+
+  <div class="timeline">
+   <article class="card edu">
+    <div class="year">2024 — 2028 (EXPECTED)</div>
+    <h3>B.Tech · Computer Science and Engineering (Networking)</h3>
+    <p>
+     Kakatiya Institute of Technology and Science, Warangal<br>
+     <b>CGPA: 8.45</b> · up to 4th semester
+    </p>
+   </article>
+
+   <article class="card edu">
+    <div class="year">2021 — 2023</div>
+    <h3>Intermediate · MPC</h3>
+    <p>Ekashila Jr. College<br><b>98%</b></p>
+   </article>
+
+   <article class="card edu">
+    <div class="year">2021</div>
+    <h3>SSC</h3>
+    <p>ZPP High School<br><b>100%</b></p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+ <div class="wrap">
+  <div class="sectionHead">
+   <div>
+    <div class="mono">03 / Technical toolkit</div>
+    <h2>Skills & foundations.</h2>
+   </div>
+   <p>
+    Core technologies and concepts I use while learning
+    and building. Skill levels are intentionally not
+    represented with invented percentages.
+   </p>
+  </div>
+
+  <div class="skillsGrid">
+   <article class="card skillCard">
+    <h3>Programming languages</h3>
+    <div class="chips">
+     <span class="chip">Java</span>
+     <span class="chip">Python</span>
+    </div>
+   </article>
+
+   <article class="card skillCard">
+    <h3>Web technologies</h3>
+    <div class="chips">
+     <span class="chip">HTML</span>
+     <span class="chip">CSS</span>
+     <span class="chip">JavaScript</span>
+    </div>
+   </article>
+
+   <article class="card skillCard">
+    <h3>Core subjects</h3>
+    <div class="chips">
+     <span class="chip">Data Structures</span>
+     <span class="chip">Algorithms</span>
+     <span class="chip">OOP</span>
+     <span class="chip">DBMS</span>
+     <span class="chip">Computer Networks</span>
+     <span class="chip">Operating Systems</span>
+    </div>
+   </article>
+
+   <article class="card skillCard">
+    <h3>Full-stack tools</h3>
+    <div class="chips">
+     <span class="chip">React.js</span>
+     <span class="chip">Node.js</span>
+     <span class="chip">Express.js</span>
+     <span class="chip">MongoDB Atlas</span>
+     <span class="chip">JWT</span>
+    </div>
+   </article>
+
+   <article class="card skillCard">
+    <h3>Developer tools</h3>
+    <div class="chips">
+     <span class="chip">Git</span>
+     <span class="chip">GitHub</span>
+    </div>
+   </article>
+
+   <article class="card skillCard">
+    <h3>Professional strengths</h3>
+    <div class="chips">
+     <span class="chip">Problem solving</span>
+     <span class="chip">Analytical thinking</span>
+     <span class="chip">Adaptability</span>
+     <span class="chip">Communication</span>
+     <span class="chip">Teamwork</span>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+ <div class="wrap">
+
+  <div class="sectionHead">
+   <div>
+    <div class="mono">04 / Selected work</div>
+    <h2>Projects with purpose.</h2>
+   </div>
+   <p>
+    Hands-on work that connects software development,
+    AI and practical problem-solving.
+   </p>
+  </div>
+
+  <div class="projectTools">
+   <button class="filter active" data-filter="all">All projects</button>
+   <button class="filter" data-filter="ai">AI / Python</button>
+   <button class="filter" data-filter="web">Web development</button>
+  </div>
+
+  <div class="projects">
+
+   <article class="card project" data-kind="ai">
+    <div class="projectTop">
+     <span class="projectNo">PROJECT 01 · AI / DESKTOP</span>
+     <span>✳</span>
+    </div>
+    <h3>HI-NANA — AI-Powered Desktop Voice Assistant</h3>
+    <p>
+     Developing an intelligent desktop assistant designed
+     to understand voice commands and respond conversationally.
+     Integrates speech-to-text with Faster-Whisper,
+     Gemini-powered responses, Edge TTS speech output and
+     OpenWakeWord detection. Task automation capabilities
+     include opening websites, searching information and
+     managing local files.
+    </p>
+    <div class="chips">
+     <span class="chip">Python</span>
+     <span class="chip">Gemini API</span>
+     <span class="chip">Faster-Whisper</span>
+     <span class="chip">Edge TTS</span>
+     <span class="chip">OpenWakeWord</span>
+    </div>
+    <div class="projectFoot">
+     <span>In development</span>
+     <span>Voice AI ↗</span>
+    </div>
+   </article>
+
+   <article class="card project" data-kind="web">
+    <div class="projectTop">
+     <span class="projectNo">PROJECT 02 · FULL STACK</span>
+     <span>⌘</span>
+    </div>
+    <h3>Smart Hostel Management System</h3>
+    <p>
+     Building a web-based platform to simplify hostel
+     administration. React frontend with modules for
+     student management, room allocation, attendance,
+     fees and payments. Node.js and Express REST APIs
+     connect to MongoDB Atlas, with JWT-based authentication
+     and authorization middleware. Additional modules cover
+     complaints, leave requests, food menus and entry-exit records.
+    </p>
+    <div class="chips">
+     <span class="chip">React.js</span>
+     <span class="chip">Node.js</span>
+     <span class="chip">Express.js</span>
+     <span class="chip">MongoDB Atlas</span>
+     <span class="chip">JWT</span>
+    </div>
+    <div class="projectFoot">
+     <span>In development</span>
+     <span>Full-stack ↗</span>
+    </div>
+   </article>
+
+   <article class="card project" data-kind="web">
+    <div class="projectTop">
+     <span class="projectNo">PROJECT 03 · FRONTEND</span>
+     <span>◇</span>
+    </div>
+    <h3>Personal Portfolio Website</h3>
+    <p>
+     Designed a responsive personal website to present
+     technical skills, academic background, projects,
+     certifications and achievements through a clear,
+     recruiter-friendly interface.
+    </p>
+    <div class="chips">
+     <span class="chip">HTML</span>
+     <span class="chip">CSS</span>
+     <span class="chip">JavaScript</span>
+    </div>
+    <div class="projectFoot">
+     <span>Portfolio project</span>
+     <span>Web design ↗</span>
+    </div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section" id="achievements">
+ <div class="wrap">
+  <div class="sectionHead">
+   <div>
+    <div class="mono">05 / Proof of progress</div>
+    <h2>Consistency counts.</h2>
+   </div>
+   <p>
+    Academic results, problem-solving practice and
+    continued technical development.
+   </p>
+  </div>
+
+  <div class="achieveGrid">
+   <article class="card achievement">
+    <strong>100+</strong>
+    <b>LeetCode problems</b>
+    <p>Practising algorithmic thinking and problem-solving.</p>
+   </article>
+
+   <article class="card achievement">
+    <strong>8.45</strong>
+    <b>B.Tech CGPA</b>
+    <p>Maintaining academic performance through the 4th semester.</p>
+   </article>
+
+   <article class="card achievement">
+    <strong>98% / 100%</strong>
+    <b>Academic milestones</b>
+    <p>Intermediate MPC: 98% · SSC: 100%.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications">
+ <div class="wrap">
+  <div class="sectionHead">
+   <div>
+    <div class="mono">06 / Learning record</div>
+    <h2>Courses & certifications.</h2>
+   </div>
+   <p>
+    Coursework and learning from Cisco Networking Academy
+    and online study.
+   </p>
+  </div>
+
+  <div class="card certList">
+   <div class="cert">
+    <div class="certIcon">⌁</div>
+    <div>
+     <b>Introduction to Cybersecurity</b>
+     <span>Cisco Networking Academy</span>
+    </div>
+   </div>
+
+   <div class="cert">
+    <div class="certIcon">⌘</div>
+    <div>
+     <b>Networking Fundamentals</b>
+     <span>Cisco Networking Academy</span>
+    </div>
+   </div>
+
+   <div class="cert">
+    <div class="certIcon">〈〉</div>
+    <div>
+     <b>JavaScript Fundamentals</b>
+     <span>Online course</span>
+    </div>
+   </div>
+
+   <div class="cert">
+    <div class="certIcon">◎</div>
+    <div>
+     <b>Cisco Networking Academy</b>
+     <span>Networking-related courses</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+ <div class="wrap">
+  <div class="contact">
+
+   <div>
+    <div class="mono">07 / Let's connect</div>
+    <h2>Have an opportunity<br>or an idea?</h2>
+    <p>
+     I'm interested in learning opportunities, internships
+     and meaningful projects in software development and
+     networking. Let's connect.
+    </p>
+    <a class="btn primary"
+       href="mailto:gugudayakar@gmail.com?subject=Opportunity%20for%20Dayakar">
+       Start a conversation ↗
+    </a>
+   </div>
+
+   <div class="contactLinks">
+    <a class="contactLink" href="mailto:gugudayakar@gmail.com">
+     <span>Email</span>
+     <b>gugudayakar@gmail.com ↗</b>
+    </a>
+
+    <a class="contactLink" href="tel:+917569925281">
+     <span>Phone</span>
+     <b>+91 75699 25281 ↗</b>
+    </a>
+
+    <a class="contactLink"
+       href="https://github.com/dayakar-7569" target="_blank">
+     <span>GitHub</span>
+     <b>dayakar-7569 ↗</b>
+    </a>
+
+    <a class="contactLink"
+       href="https://www.linkedin.com/in/dayakar-gugulothu-b71310326"
+       target="_blank">
+     <span>LinkedIn</span>
+     <b>Dayakar Gugulothu ↗</b>
+    </a>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <div class="wrap footerin">
+  <span>© <span id="year"></span> Dayakar Gugulothu. Built with intent.</span>
+  <a href="#home">Back to top ↑</a>
+  <span>Software · AI · Networking</span>
+ </div>
+</footer>
+
+<script>
+// DARK / LIGHT THEME
+const root = document.documentElement;
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+ const next = root.dataset.theme === "light" ? "dark" : "light";
+ root.dataset.theme = next;
+ themeBtn.textContent = next === "light" ? "☾" : "☼";
+});
+
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+ link.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+ });
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+// PROJECT FILTERS
+document.querySelectorAll(".filter").forEach(button => {
+ button.addEventListener("click", () => {
+
+  document.querySelectorAll(".filter").forEach(item => {
+   item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  const filter = button.dataset.filter;
+
+  document.querySelectorAll(".project").forEach(project => {
+   project.classList.toggle(
+    "hidden",
+    filter !== "all" && project.dataset.kind !== filter
+   );
+  });
+ });
+});
+
+// SCROLL REVEAL ANIMATIONS
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if (entry.isIntersecting) {
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+}, {threshold:0.12});
+
+document.querySelectorAll(".sectionHead,.card,.contact").forEach(item => {
+ item.classList.add("reveal");
+ observer.observe(item);
+});
+</script>
+
+</body>
+</html>
